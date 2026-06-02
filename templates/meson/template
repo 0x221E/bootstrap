@@ -1,0 +1,11 @@
+pkgname=meson
+version=1.11.1
+upstream="https://github.com/mesonbuild/meson/releases/download/${version}/meson-${version}.tar.gz"
+
+function do_configure {
+	./packaging/create_zipapp.py --outfile meson.pyz --interpreter '/usr/bin/env python3'	
+}
+
+function do_install {
+	cp meson.pyz "${MATERDIR}/usr/bin/meson"
+}

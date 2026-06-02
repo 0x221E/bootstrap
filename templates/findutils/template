@@ -1,0 +1,26 @@
+pkgname=findutils
+version=4.10.0
+upstream="${MIRROR_GNU_FTP}/${pkgname}/${pkgname}-${version}.tar.xz"
+
+function do_configure {
+	mkdir -p build
+	cd build
+
+	conf_flags=(
+		--prefix=/usr
+		--host=${DISTRO_TC}
+		--localstatedir=/var/lib/locate
+	)
+
+	../configure "${conf_flags[@]}"	
+}
+
+function do_build {
+	cd build/
+	make -j$(nproc)	
+}
+
+function do_install {
+	cd build/
+	make DESTDIR="${MASTERDIR}" install
+}

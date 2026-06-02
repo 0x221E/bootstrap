@@ -1,0 +1,27 @@
+pkgname=xz
+version=5.8.3
+upstream="https://github.com/tukaani-project/xz/releases/download/v${version}/xz-${version}.tar.gz"
+
+function do_configure {
+	mkdir -p build
+	cd build
+
+	conf_flags=(
+		--prefix=/usr
+		--host=${DISTRO_TC}
+		--disable-static
+		--docdir=/usr/share/doc/xz-5.8.2
+	)
+
+	../configure "${conf_flags[@]}"	
+}
+
+function do_build {
+	cd build/
+	make -j$(nproc)	
+}
+
+function do_install {
+	cd build/
+	make DESTDIR="${MASTERDIR}" install
+}

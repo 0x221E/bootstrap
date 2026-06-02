@@ -1,0 +1,30 @@
+pkgname=bash
+version=5.3
+upstream="${MIRROR_GNU_FTP}/${pkgname}/${pkgname}-${version}.tar.gz"
+
+function do_configure {
+	mkdir -p build
+	cd build
+
+	conf_flags=(
+		--prefix=/usr
+		--host=${DISTRO_TC}
+		--disable-nls
+		--disable-werror
+		--with-build-sysroot=${CROSS_ENV_ROOT}
+		--enable-stack-protector=strong
+		--without-bash-malloc
+	)
+
+	../configure "${conf_flags[@]}"	
+}
+
+function do_build {
+	cd build/
+	make -j$(nproc)	
+}
+
+function do_install {
+	cd build/
+	make DESTDIR="${MASTERDIR}" install
+}

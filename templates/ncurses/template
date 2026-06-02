@@ -1,0 +1,34 @@
+pkgname=ncurses
+version=6.6
+upstream="${MIRROR_GNU_FTP}/${pkgname}/${pkgname}-${version}.tar.gz"
+
+function do_configure {
+	mkdir -p build
+	cd build
+
+	conf_flags=(
+		--prefix=/usr
+		--host=${DISTRO_TC}
+		--with-shared	
+		--mandir=/usr/share/man
+		--without-normal
+		--with-cxx-shared
+		--disable-stripping
+		--enable-widec
+		--with-build-sysroot=${CROSS_ENV_ROOT}
+		--enable-stack-protector=strong
+		AWK=gawk
+	)
+
+	../configure "${conf_flags[@]}"	
+}
+
+function do_build {
+	cd build/
+	make -j$(nproc)	
+}
+
+function do_install {
+	cd build/
+	make DESTDIR="${MASTERDIR}" install
+}

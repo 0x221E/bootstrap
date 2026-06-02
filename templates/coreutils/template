@@ -1,0 +1,38 @@
+pkgname=coreutils
+version=9.11
+upstream="${MIRROR_GNU_FTP}/${pkgname}/${pkgname}-${version}.tar.gz"
+
+function do_configure {
+	mkdir -p ../${pkgname}
+	cd ../${pkgname}
+	
+	conf_flags=(
+		--prefix=/usr
+		--host=${DISTRO_TC}
+		--enable-shared	
+		--enable-threads=posix
+		--disable-multilib
+		--disable-nls
+		--disable-werror
+		--with-build-sysroot=${CROSS_ENV_ROOT}
+		--enable-stack-protector=strong
+		--disable-acl
+		--disable-libsmack
+		--disable-libcap
+		--disable-systemd
+	)
+
+	../${pkgname}-${version}/configure "${conf_flags[@]}"	
+}
+
+function do_build {
+	cd ..
+	cd ${pkgname}/
+	make -j$(nproc)	
+}
+
+function do_install {
+	cd ..
+	cd ${pkgname}/
+	make DESTDIR="${MASTERDIR}" install
+}

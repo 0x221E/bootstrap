@@ -1,0 +1,11 @@
+pkgname=ninja
+version=1.13.2
+upstream="https://github.com/ninja-build/ninja/archive/refs/tags/v${version}.tar.gz"
+
+function do_configure {
+	./configure.py --bootstrap
+}
+
+function do_install {
+	cp ninja "${MATERDIR}/usr/bin/meson"
+}
